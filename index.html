@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arena Lab</title>
+
+
+<link rel="stylesheet" crossorigin href="./index-yp6nc76r.css"><script type="module" crossorigin src="./index-h7yedzjy.js"></script></head>
+<body>
+<div id="plates"></div>
+<div id="bars"></div>
+<div id="slots"></div>
+<div id="score" class="side">
+  <h2 id="score-title"></h2>
+  <table id="score-rows"></table>
+  <div id="controls">
+    <button id="pause">Pause</button>
+    <button data-speed="0.5">0.5x</button><button data-speed="1">1x</button><button data-speed="2">2x</button><button data-speed="4">4x</button>
+    <button id="next">Next fight</button>
+    <button id="leave">Leave</button>
+  </div>
+</div>
+<div id="quiz" class="side"><h2 id="quiz-title"></h2><div id="quiz-body"></div></div>
+<div id="feed" class="side"></div>
+<div id="banner"></div>
+<button id="mute" class="quiet"></button>
+<div id="screens">
+  <section id="home">
+    <div id="crest"></div>
+    <h1 class="logo">Arena Lab</h1>
+    <p class="motto">Seven orders. One very old arena.</p>
+    <button id="go-campaign">Campaign</button>
+    <button id="go-play">Free play</button>
+    <button id="go-watch" class="quiet">Watch the bots</button>
+    <button id="go-blind" class="quiet">Blind test: Claude or bots?</button>
+    <p class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move, the mouse aims, <kbd>LMB</kbd> <kbd>Q</kbd> <kbd>E</kbd> <kbd>R</kbd> <kbd>Space</kbd> use abilities, <kbd>Esc</kbd> pauses, <kbd>M</kbd> mutes</p>
+  </section>
+  <section id="setup" hidden>
+    <h1>Free play</h1>
+    <div class="columns">
+      <div class="choose">
+        <div class="row"><button data-size="1">1 v 1</button><button data-size="2">2 v 2</button><button data-size="3">3 v 3</button><label for="skill">Bots</label><select id="skill"></select></div>
+        <div class="draft">
+          <div><h2>Your side</h2><div id="pick-left" class="picks"></div></div>
+          <div class="versus" aria-hidden="true">v</div>
+          <div><h2>Enemies</h2><div id="pick-right" class="picks"></div></div>
+        </div>
+        <h2 id="choosing" aria-live="polite"></h2>
+        <div id="roster" role="group" aria-labelledby="choosing"></div>
+        <button id="fight">Fight</button>
+        <div class="row"><button id="watch-this" class="quiet">Watch bots play this</button><button id="watch-all" class="quiet">Watch a tour</button><button data-home class="quiet">Back</button></div>
+      </div>
+      <div class="about"><canvas id="stage" width="440" height="420" aria-hidden="true"></canvas><div id="kit"></div></div>
+    </div>
+  </section>
+  <section id="paused" hidden>
+    <h1>Paused</h1>
+    <div id="paused-info"></div>
+    <button id="resume">Back to the fight</button>
+    <div class="row"><button id="restart" class="quiet">Start over</button><button id="paused-list" class="quiet">Mission list</button><button data-home class="quiet">Main menu</button></div>
+  </section>
+  <section id="result" hidden>
+    <div id="result-faces"></div>
+    <h1 id="result-title" class="logo"></h1>
+    <p id="result-line" class="motto"></p>
+    <p id="result-facts"></p>
+    <button id="again">Fight again</button>
+    <button id="change" class="quiet">Change teams</button>
+    <button data-home class="quiet">Main menu</button>
+  </section>
+  <section id="campaign" hidden></section>
+</div>
+
+</body>
+</html>
