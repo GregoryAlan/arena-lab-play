@@ -6,7 +6,8 @@
 <title>Arena Lab</title>
 
 
-<link rel="stylesheet" crossorigin href="./index-yp6nc76r.css"><script type="module" crossorigin src="./index-h7yedzjy.js"></script></head>
+
+<link rel="stylesheet" crossorigin href="./index-136rpt7r.css"><script type="module" crossorigin src="./index-ph8zg5gx.js"></script></head>
 <body>
 <div id="plates"></div>
 <div id="bars"></div>
@@ -16,20 +17,32 @@
   <table id="score-rows"></table>
   <div id="controls">
     <button id="pause">Pause</button>
-    <button data-speed="0.5">0.5x</button><button data-speed="1">1x</button><button data-speed="2">2x</button><button data-speed="4">4x</button>
     <button id="next">Next fight</button>
     <button id="leave">Leave</button>
+    <label id="speed-row">Speed <input id="speed" type="range" min="0.5" max="2" step="0.1"><output id="speed-now" for="speed"></output></label>
   </div>
 </div>
 <div id="quiz" class="side"><h2 id="quiz-title"></h2><div id="quiz-body"></div></div>
 <div id="feed" class="side"></div>
 <div id="banner"></div>
-<button id="mute" class="quiet"></button>
+<div id="clause"></div>
+<div id="played"></div>
+<button id="mute" class="quiet" aria-expanded="false" aria-controls="sound-panel"></button>
+<div id="sound-panel" role="group" aria-label="Sound" hidden>
+  <label class="tick"><input id="sound-on" type="checkbox"> Sound on <kbd>M</kbd></label>
+  <label>Music <input id="vol-music" type="range" min="0" max="1" step="0.05"><output id="vol-music-now" for="vol-music"></output></label>
+  <label>Effects <input id="vol-effects" type="range" min="0" max="1" step="0.05"><output id="vol-effects-now" for="vol-effects"></output></label>
+  <label>Room <input id="vol-room" type="range" min="0" max="1" step="0.05"><output id="vol-room-now" for="vol-room"></output></label>
+  <label class="tick"><input id="sound-old" type="checkbox"> Use the old effects</label>
+  <a id="sound-listen" href="/listen" target="_blank">Listen to every sound</a>
+</div>
 <div id="screens">
   <section id="home">
     <div id="crest"></div>
     <h1 class="logo">Arena Lab</h1>
-    <p class="motto">Seven orders. One very old arena.</p>
+    <p class="motto">Build a team and keep the arena loud until morning.</p>
+    <button id="go-deck">The Long Night <small>deck builder, prototype</small></button>
+    <button id="go-duel" class="quiet">New duel (prototype)</button>
     <button id="go-campaign">Campaign</button>
     <button id="go-play">Free play</button>
     <button id="go-watch" class="quiet">Watch the bots</button>
@@ -54,6 +67,18 @@
       <div class="about"><canvas id="stage" width="440" height="420" aria-hidden="true"></canvas><div id="kit"></div></div>
     </div>
   </section>
+  <section id="duel" hidden>
+    <h1>New duel</h1>
+    <p class="motto">Make them miss, hit them, get clear. Hold off for a second and your next swing hits harder.</p>
+    <h2>You</h2>
+    <div id="duel-pick" class="picks" role="group" aria-label="Play as"></div>
+    <h2>Against</h2>
+    <div id="duel-foe" class="picks" role="group" aria-label="Fight against"></div>
+    <div id="duel-kit" class="skills"></div>
+    <div class="row"><label for="duel-skill">Bot</label><select id="duel-skill"></select></div>
+    <button id="duel-fight">Fight</button>
+    <div class="row"><button id="duel-watch" class="quiet">Watch bots play this</button><button data-home class="quiet">Back</button></div>
+  </section>
   <section id="paused" hidden>
     <h1>Paused</h1>
     <div id="paused-info"></div>
@@ -70,6 +95,7 @@
     <button data-home class="quiet">Main menu</button>
   </section>
   <section id="campaign" hidden></section>
+  <section id="deck" hidden></section>
 </div>
 
 </body>
