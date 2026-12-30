@@ -2,12 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Arena Lab</title>
 
 
 
-<link rel="stylesheet" crossorigin href="./index-136rpt7r.css"><script type="module" crossorigin src="./index-ph8zg5gx.js"></script></head>
+
+<link rel="stylesheet" crossorigin href="./index-qekv870r.css"><script type="module" crossorigin src="./index-mvpyverz.js"></script></head>
 <body>
 <div id="plates"></div>
 <div id="bars"></div>
@@ -34,6 +35,7 @@
   <label>Effects <input id="vol-effects" type="range" min="0" max="1" step="0.05"><output id="vol-effects-now" for="vol-effects"></output></label>
   <label>Room <input id="vol-room" type="range" min="0" max="1" step="0.05"><output id="vol-room-now" for="vol-room"></output></label>
   <label class="tick"><input id="sound-old" type="checkbox"> Use the old effects</label>
+  <label class="tick"><input id="simple" type="checkbox"> Simple graphics</label>
   <a id="sound-listen" href="/listen" target="_blank">Listen to every sound</a>
 </div>
 <div id="screens">
@@ -42,12 +44,13 @@
     <h1 class="logo">Arena Lab</h1>
     <p class="motto">Build a team and keep the arena loud until morning.</p>
     <button id="go-deck">The Long Night <small>deck builder, prototype</small></button>
-    <button id="go-duel" class="quiet">New duel (prototype)</button>
-    <button id="go-campaign">Campaign</button>
-    <button id="go-play">Free play</button>
+    <button id="go-duel" class="quiet desk">New duel (prototype)</button>
+    <button id="go-campaign" class="desk">Campaign</button>
+    <button id="go-play" class="desk">Free play</button>
     <button id="go-watch" class="quiet">Watch the bots</button>
-    <button id="go-blind" class="quiet">Blind test: Claude or bots?</button>
+    <button id="go-blind" class="quiet desk">Blind test: Claude or bots?</button>
     <p class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move, the mouse aims, <kbd>LMB</kbd> <kbd>Q</kbd> <kbd>E</kbd> <kbd>R</kbd> <kbd>Space</kbd> use abilities, <kbd>Esc</kbd> pauses, <kbd>M</kbd> mutes</p>
+    <p class="elsewhere">On a computer you can also fight yourself: campaigns, duels and free play.</p>
   </section>
   <section id="setup" hidden>
     <h1>Free play</h1>
